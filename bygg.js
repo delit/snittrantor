@@ -109,4 +109,36 @@ page("om.html", "Om snittrantor.se", "Vad sidan visar, skillnaden mellan snittr�
     <details><summary>Varför får jag en annan ränta?</summary><p>Räntan beror bland annat på lånets storlek, belåningsgraden och vad du förhandlar fram. Snitträntan är ett bra riktmärke i det samtalet.</p></details>
     <details><summary>Varför står det ett streck hos en bank?</summary><p>Då finns ingen uppgift. Banken kanske inte erbjuder bindningstiden, eller redovisar inget snitt för den.</p></details>
   </div></section>
+
+  <a class="box go plain" href="grafisk-profil.html"><h2>Grafisk profil</h2><p>Färger, typsnitt och logga.</p>${ARROW}</a>
 </div>`, ["om"]);
+
+const prov = (name, use, hex, dark, low) => `<button class="prov${low ? " lag" : ""}" style="--c:${hex}${dark ? ";--t:#0a1440" : ""}"><b>${name}</b><span>${use}</span><span class="kod">${hex.toUpperCase()}</span><span class="sr">, kopiera färgkoden</span></button>`;
+const LG = '<span class="lg"><img src="ikon.svg" alt="">snittrantor.se</span>';
+const JA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L19 7"/></svg><span class="sr">Rätt: </span>', NEJ = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Fel: </span>';
+const visa = (ok, text, cls, html) => `<figure class="${ok ? "ja" : "nej"}"><div class="visa ${cls}">${html}</div><figcaption>${ok ? JA : NEJ}<span>${text}</span></figcaption></figure>`;
+
+page("grafisk-profil.html", "Grafisk profil", "Färger, typsnitt, logga och former på snittrantor.se.", `
+<div class="grid profil">
+  <section class="box blue answer about">${DECO}<h1>Grafisk profil</h1><div><p class="claim">Varje färg har en uppgift</p><p class="intro">Stora färgade lådor, stora siffror och lite text. Färgen visar vad lådan handlar om.</p></div></section>
+
+  <section class="box"><h2>Färger</h2><p class="note">Klicka på en färg för att kopiera koden.</p>
+    <div class="prover">${prov("Turkos", "Bakgrund", "#85ced1", 1)}${prov("Blå", "Svaret: lägsta räntan", "#2a35e8")}${prov("Natt", "Utveckling och text", "#0a1440")}${prov("Orange", "Pengar", "#ff8a4c", 1)}${prov("Vit", "Uppgifter", "#ffffff", 1)}${prov("Grön", "Lägst", "#7ed68d", 1)}${prov("Rosa", "Högst", "#ffa6d0", 1)}${prov("Dimma", "Staplar och knappar", "#e3f0f1", 1)}</div>
+    <h3>Mörkt läge</h3><p class="note">Blå, orange, grön och rosa är samma i båda lägena.</p>
+    <div class="prover">${prov("Turkos", "Bakgrund", "#062a33", 0, 1)}${prov("Vit", "Uppgifter", "#0f3f4a", 0, 1)}${prov("Dimma", "Staplar och knappar", "#1b5562", 0, 1)}${prov("Natt", "Utveckling", "#0d1959", 0, 1)}</div></section>
+
+  <section class="box font m12" style="--w:6"><h2>Rubriker och stora tal</h2><p class="num aa">Unbounded</p><p class="abc unb">ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ 0123456789</p><dl class="facts"><div><dt>Vikt</dt><dd>700</dd></div><div><dt>Rubriker</dt><dd>16–42 px</dd></div><div><dt>Största talet</dt><dd>170 px</dd></div></dl><p style="margin-top:14px"><a class="btn" href="https://fonts.google.com/specimen/Unbounded" target="_blank" rel="noopener">Hämta Unbounded<span class="sr"> (öppnas i ny flik)</span></a></p></section>
+  <section class="box font m12" style="--w:6"><h2>Text, knappar och tabeller</h2><p class="aa fig">Figtree</p><p class="abc">abcdefghijklmnopqrstuvwxyzåäö 0123456789</p><dl class="facts"><div><dt>Text</dt><dd style="font-weight:500">500</dd></div><div><dt>Namn och knappar</dt><dd style="font-weight:700">700</dd></div><div><dt>Räntor</dt><dd>800</dd></div></dl><p style="margin-top:14px"><a class="btn" href="https://fonts.google.com/specimen/Figtree" target="_blank" rel="noopener">Hämta Figtree<span class="sr"> (öppnas i ny flik)</span></a></p></section>
+
+  <section class="box"><h2>Logga</h2><div class="ytor"><div><div class="yta">${LG}</div><p>Ljus bakgrund: mörk text</p></div><div><div class="yta natt">${LG}</div><p>Mörk bakgrund: vit text</p></div><div><div class="yta"><div class="zon">${LG}</div></div><p>Luft runt om: halva symbolens höjd</p></div></div>
+    <div class="filer"><a class="btn" href="ikon.svg" download="snittrantor-symbol.svg">Symbol, svg</a><a class="btn" href="bilder/logga-ljus.png" download="snittrantor-logga-ljus.png">Logga för ljus bakgrund, png</a><a class="btn" href="bilder/logga-mork.png" download="snittrantor-logga-mork.png">Logga för mörk bakgrund, png</a></div></section>
+
+  <section class="box m12" style="--w:6"><h2>Mått</h2><table class="mott"><thead><tr><th><span class="sr">Mått</span></th><th>Dator</th><th>Mobil</th></tr></thead><tbody><tr><th>Lådans rundning</th><td>38 px</td><td>30 px</td></tr><tr><th>Luft i lådan</th><td>28 px</td><td>20 px</td></tr><tr><th>Mellan lådorna</th><td>14 px</td><td>10 px</td></tr><tr><th>Blå lådans stora hörn</th><td>190 px</td><td>130 px</td></tr></tbody></table></section>
+  <section class="box former m12" style="--w:6"><h2>Knappar och staplar</h2><p class="note">Helt runda i ändarna. Det valda har störst kontrast.</p><div id="piller"></div><ol class="rank" id="staplar"></ol></section>
+
+  <section class="box"><h2>Rätt och fel</h2><div class="exempel">
+    ${visa(1, "Mörk text på orange, grönt och rosa", "", '<div class="kostar">Skillnad<div class="num">9 200 kr</div></div>')}${visa(0, "Vit text på orange är svår att läsa", "", '<div class="kostar vit">Skillnad<div class="num">9 200 kr</div></div>')}
+    ${visa(1, "Färgen visar lägst och högst", "", '<ol class="rank" id="ratt"></ol>')}${visa(0, "Färg utan betydelse", "", '<ol class="rank" id="fel"></ol>')}
+    ${visa(1, "Använd loggan som den är", "ljus", LG)}${visa(0, "Dra inte ut, vrid inte, färga inte om", "ljus", LG.replace('class="lg"', 'class="lg sned"'))}</div>
+    <ol class="regler"><li><b>Färgen följer innehållet</b>Välj den efter vad lådan handlar om.</li><li><b>Högst en blå låda per sida</b>Den ger svaret direkt.</li><li><b>Text ska gå att läsa</b>Kontrasten är minst 4,5:1.</li><li><b>Aldrig bara färg</b>Skriv alltid ut siffran eller namnet också.</li></ol></section>
+</div>`, ["profil"], "Bankernas namn och logotyper tillhör respektive bank.");

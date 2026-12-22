@@ -52,9 +52,10 @@ jobs:
       - name: Samla sidans filer
         if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/bilder
           cp -r *.html ikon.svg css js _site/
           cp data/rates.js data/icons.js _site/data/
+          cp bilder/logga-ljus.png bilder/logga-mork.png _site/bilder/
 
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'

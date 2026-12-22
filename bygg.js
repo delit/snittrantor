@@ -68,10 +68,10 @@ ${STALE}
   <section class="box"><div class="head"><div><h2 id="tabrubrik"></h2><p>Snittränta i procent, nyast först</p></div><div class="tools"><div id="export"></div></div></div><div class="tab rand" id="tabell" tabindex="0" role="region" aria-label="Alla månader, går att rulla i sidled"></div><div class="legend"><span><i class="sw" style="--c:var(--lo)"></i>Lägst den månaden</span><span><i class="sw" style="--c:var(--hi)"></i>Högst den månaden</span></div></section>
 </div>`, [...EXCEL, "utveckling"], "Snitträntan är vad bankens kunder i genomsnitt har fått under månaden. Räntorna är hämtade från offentliga uppgifter och kan vara felaktiga eller inaktuella. Sidan är fristående från bankerna och är inte finansiell rådgivning.");
 
-page("kalkyl.html", "Räkna på ditt bolån", "Räkna ut vad ditt bolån kostar i månaden hos olika banker, med ränteavdrag och amortering.", `
-<div class="title"><h1>Räkna på ditt bolån</h1><p id="galler"></p></div>
+page("kalkyl.html", "Bolånekalkyl", "Räkna ut vad ditt bolån kostar i månaden hos olika banker, med ränteavdrag och amortering.", `
+<div class="title"><h1>Bolånekalkyl</h1><p id="galler"></p></div>
 ${STALE}
-<div class="dock"><div id="typer"></div><div id="tider"></div></div>
+<div class="dock"><div id="typer" class="ej-mobil"></div><div id="tider"></div></div>
 <div class="grid">
   <section class="box orange m12" style="--w:7" aria-label="Ditt lån"><div class="field" style="margin-top:0"><label for="lan">Ditt bolån</label><div class="inp xl"><input id="lan" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><span>kr</span></div></div><input id="reglage" type="range" min="100000" max="10000000" step="50000" aria-label="Bolån, reglage">
     <div class="fields"><div class="field"><span>Amortering per år</span><div id="amort"></div></div><div class="field"><span>Ränteavdrag</span><div id="avdrag"></div></div></div>
@@ -97,7 +97,7 @@ page("om.html", "Om snittrantor.se", "Vad sidan visar, skillnaden mellan snittr�
   <section class="box m12" style="--w:5"><h2>Listränta eller snittränta?</h2><div id="jamfor"></div><p class="cmp-sum" id="skillnad"></p><p class="note" id="underlag"></p></section>
 
   <a class="box go green m-full" style="--w:4" href="lagsta-rantan.html"><h2>Hitta den lägsta räntan</h2><p>De tio lägsta snitträntorna för varje bindningstid.</p>${ARROW}</a>
-  <a class="box go orange m-full" style="--w:4" href="kalkyl.html"><h2>Räkna på ditt bolån</h2><p>Se vad ditt lån kostar hos varje bank.</p>${ARROW}</a>
+  <a class="box go orange m-full" style="--w:4" href="kalkyl.html"><h2>Bolånekalkyl</h2><p>Se vad ditt lån kostar hos varje bank.</p>${ARROW}</a>
   <a class="box go night m-full" style="--w:4" href="utveckling.html"><h2>Följ utvecklingen</h2><p>Snitträntorna månad för månad sedan 2023.</p>${ARROW}</a>
 
   <section class="box m12" style="--w:7"><h2>Bankerna på sidan</h2><ul class="chips" id="banker"></ul><p class="prose">Sparbankerna finns på <a href="sparbanker.html">en egen sida</a>, med snitträntor.</p></section>

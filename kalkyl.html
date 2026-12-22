@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Räkna på ditt bolån</title>
+<title>Bolånekalkyl</title>
 <meta name="description" content="Räkna ut vad ditt bolån kostar i månaden hos olika banker, med ränteavdrag och amortering.">
 <link rel="icon" type="image/svg+xml" href="ikon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,9 @@
 </head>
 <body>
 <main id="main" tabindex="-1" data-note="Beräkningen är ett räkneexempel, inte ett erbjudande. Din ränta kan bli högre eller lägre. Ränteavdraget räknas med 30 % upp till 100 000 kr i ränta per person och år och 21 % på resten. Räntorna är hämtade från offentliga uppgifter och kan vara felaktiga eller inaktuella. Sidan är fristående från bankerna och är inte finansiell rådgivning.">
-<div class="title"><h1>Räkna på ditt bolån</h1><p id="galler"></p></div>
+<div class="title"><h1>Bolånekalkyl</h1><p id="galler"></p></div>
 <p class="stale" id="stale" role="status" hidden></p>
-<div class="dock"><div id="typer"></div><div id="tider"></div></div>
+<div class="dock"><div id="typer" class="ej-mobil"></div><div id="tider"></div></div>
 <div class="grid">
   <section class="box orange m12" style="--w:7" aria-label="Ditt lån"><div class="field" style="margin-top:0"><label for="lan">Ditt bolån</label><div class="inp xl"><input id="lan" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><span>kr</span></div></div><input id="reglage" type="range" min="100000" max="10000000" step="50000" aria-label="Bolån, reglage">
     <div class="fields"><div class="field"><span>Amortering per år</span><div id="amort"></div></div><div class="field"><span>Ränteavdrag</span><div id="avdrag"></div></div></div>

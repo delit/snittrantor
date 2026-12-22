@@ -21,7 +21,7 @@ window.Bas = (() => {
   function announce(text) { if (!live) { live = document.createElement("div"); live.className = "sr"; live.setAttribute("role", "status"); document.body.append(live); } clearTimeout(timer); timer = setTimeout(() => { live.textContent = text; }, 600); }
 
   // ---- Sidtopp och sidfot ----
-  const PAGES = [["index.html", "Räntor"], ["utveckling.html", "Utveckling"], ["kalkyl.html", "Räkna på ditt bolån"]];
+  const PAGES = [["index.html", "Räntor"], ["utveckling.html", "Utveckling"], ["kalkyl.html", "Bolånekalkyl"]];
   const MORE = [["lagsta-rantan.html", "Lägsta räntan"], ["sparbanker.html", "Sparbanker"], ["om.html", "Om sidan"]];
   function start() {
     const here = decodeURIComponent(location.pathname.split("/").pop()) || "index.html";

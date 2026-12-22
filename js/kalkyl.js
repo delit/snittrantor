@@ -1,4 +1,4 @@
-// Räkna på ditt bolån. Sparbankerna är inte med här.
+// Bolånekalkyl. Sparbankerna är inte med här.
 {
   const { $, esc, num, kr, icon } = Bas, data = RateBook.subset(RATES, "bank"), label = Object.fromEntries(Bas.T6()), MAX = 5e7;
   let terms = [], term = Bas.firstTerm(), loan = Math.min(MAX, +Bas.get("lan") || 2e6), ready = false, pair = [];
@@ -76,7 +76,9 @@
   input.addEventListener("focus", () => input.select()); input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); });
   range.addEventListener("input", () => { loan = +range.value; input.value = whole(loan); slide(); render(); });
   $("egen").addEventListener("input", (e) => { const v = /^\d{1,2}([.,]\d{0,2})?$/.test(e.target.value.trim()) ? parseFloat(e.target.value.replace(",", ".")) : 0; o.own = v > 0 && v < 20 ? v : null; render(); });
-  Bas.choice($("typer"), "Räntetyp", [["avg", "Snitträntor"], ["list", "Listräntor"]], o.type, (v) => { o.type = v; render(); });
+  const showType = Bas.choice($("typer"), "Räntetyp", [["avg", "Snitträntor"], ["list", "Listräntor"]], o.type, (v) => { o.type = v; render(); });
+  // På mobil finns bara snitträntor. Blir fönstret smalt medan listräntor visas byter sidan tillbaka.
+  matchMedia("(max-width: 700px)").addEventListener("change", (e) => { if (e.matches && o.type !== "avg") { o.type = "avg"; showType("avg"); render(); } });
   Bas.choice($("amort"), "Amortering per år", [["0", "0 %"], ["1", "1 %"], ["2", "2 %"], ["3", "3 %"]], o.amort, (v) => { o.amort = v; render(); });
   Bas.choice($("avdrag"), "Ränteavdrag", [["0", "Utan"], ["1", "1 person"], ["2", "2 personer"]], o.avdrag, (v) => { o.avdrag = v; render(); });
   input.value = whole(loan); slide(); render();

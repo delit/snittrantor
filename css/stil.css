@@ -205,3 +205,4 @@ tbody tr:hover > * { background: var(--track); } tbody tr > :first-child { paddi
 @media (max-width: 700px) { #sok, #valsok { display: none; } }
 #utvrubrik span { display: inline-block; } #valj .drop-info .btn { flex: none !important; width: auto; } #valj .drop-info span { white-space: nowrap; }
 .faq details p a { overflow-wrap: anywhere; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) { .dock .ej-mobil { display: none; } }

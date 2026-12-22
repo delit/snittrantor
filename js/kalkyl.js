@@ -11,6 +11,7 @@
   const name = (id) => (id === "_own" ? "Din ränta i dag" : data.banks[id].name), sign = (id) => (id === "_own" ? '<span class="me" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0115 0"/></svg></span>' : icon(id));
   Bas.start();
   Bas.crosshair($("tabell"));
+  Bas.followHead($("tabell"));
   const swap = (i) => (id) => { const ids = [...pair]; if (id === ids[1 - i]) ids[1 - i] = ids[i]; ids[i] = id; [pick.a, pick.b] = ids; render(); }; // samma bank på båda sidor: de byter plats
   const lists = { sum: Bas.bankSelect($("sumbank"), "Bank i sammanställningen", (id) => { pick.sum = id; render(); }), va: Bas.bankSelect($("va"), "Första banken", swap(0)), vb: Bas.bankSelect($("vb"), "Andra banken", swap(1)) };
 

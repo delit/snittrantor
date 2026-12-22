@@ -183,6 +183,29 @@ window.Bas = (() => {
 
   // ---- Räntetabellen (Räntor och Sparbanker) ----
   // Hårkors: raden markeras i stilen, kolumnen här. Bara med mus, och inte för bankkolumnen.
+  // Tabellhuvud som följer med i tabeller som rullas i sidled. Där fungerar inte position: sticky i höjdled,
+  // så en kopia av huvudet ligger utanför den rullande rutan, precis ovanpå originalet, och följer med i sidled.
+  function followHead(box) {
+    const wrap = document.createElement("div"), copy = document.createElement("div");
+    wrap.className = "follow"; copy.className = "tab copy"; copy.setAttribute("aria-hidden", "true");
+    box.before(wrap); wrap.append(copy, box);
+    const slide = () => { copy.scrollLeft = box.scrollLeft; };
+    const fit = () => {
+      const table = box.querySelector("table"), head = table?.tHead; if (!head) return;
+      const t = document.createElement("table"), h = head.cloneNode(true), high = head.getBoundingClientRect().height;
+      t.className = table.className; t.style.cssText = `width:${table.getBoundingClientRect().width}px;min-width:0;table-layout:fixed`;
+      [...head.rows[0].cells].forEach((c, i) => { const w = c.getBoundingClientRect().width; h.rows[0].cells[i].style.cssText = `width:${w}px;min-width:0;height:${high}px`; });
+      t.append(h); copy.replaceChildren(t); copy.style.marginBottom = -high + "px";
+      const dock = document.querySelector(".dock"), bar = dock && getComputedStyle(dock).display === "contents" ? $("tider") : dock;
+      copy.style.top = bar ? parseFloat(getComputedStyle(bar).top) + bar.offsetHeight + (bar === dock ? 6 : 0) + "px" : 0;
+      slide();
+    };
+    const size = new ResizeObserver(fit), watch = () => { size.disconnect(); size.observe(box); const t = box.querySelector("table"); if (t) size.observe(t); fit(); };
+    new MutationObserver(watch).observe(box, { childList: true });
+    new MutationObserver(() => box.querySelectorAll("thead th").forEach((c, i) => copy.querySelectorAll("th")[i]?.classList.toggle("col", c.classList.contains("col")))).observe(box, { subtree: true, attributeFilter: ["class"] });
+    box.addEventListener("scroll", slide, { passive: true });
+    document.fonts?.ready.then(fit); watch();
+  }
   function crosshair(box) {
     if (!matchMedia("(hover: hover)").matches) return;
     let at = 0;
@@ -263,5 +286,5 @@ window.Bas = (() => {
   const ALL = () => RateBook.TERMS.map(([k, l]) => [k, l.replace(" ", "\u00a0")]);
   const T6 = () => ALL().slice(0, 6); // 3 mån till 5 år
   const firstTerm = (terms = T6()) => (terms.some(([k]) => k === get("tid")) ? get("tid") : "3m");
-  return { $, get, set, esc, num, kr, signed, delta, svg, DECO, announce, start, choice, drop, bankSelect, exporter, link, icon, inGroup, commonMonth, avgByMonth, monthsBack, trend, periodEnds, stat, stale, longMonth, spark, rateTable, crosshair, lineChart, toggle, T6, ALL, firstTerm };
+  return { $, get, set, esc, num, kr, signed, delta, svg, DECO, announce, start, choice, drop, bankSelect, exporter, link, icon, inGroup, commonMonth, avgByMonth, monthsBack, trend, periodEnds, stat, stale, longMonth, spark, rateTable, crosshair, followHead, lineChart, toggle, T6, ALL, firstTerm };
 })();

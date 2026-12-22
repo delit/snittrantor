@@ -206,3 +206,7 @@ tbody tr:hover > * { background: var(--track); } tbody tr > :first-child { paddi
 #utvrubrik span { display: inline-block; } #valj .drop-info .btn { flex: none !important; width: auto; } #valj .drop-info span { white-space: nowrap; }
 .faq details p a { overflow-wrap: anywhere; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) { .dock .ej-mobil { display: none; } }
+.follow { margin-top: 14px; } .follow > .tab { margin-top: 0; } .follow > .copy { position: sticky; z-index: 2; overflow: hidden; pointer-events: none; } .follow > .copy th { background: var(--card); }
+@media (max-width: 700px) { .kr thead th { padding-block: 9px !important; } }
+@media (max-width: 700px) { #rutor .name { gap: 8px; font-size: 15px; line-height: 1.15; hyphens: manual; overflow-wrap: anywhere; } #rutor .name .bico { flex: none; } }
+@media (max-width: 400px) { .pickers button { gap: 7px; padding: 0 2px 0 4px; } }

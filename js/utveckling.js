@@ -5,6 +5,7 @@
   let term = Bas.firstTerm(Bas.T6()), termKey = "", period = "12", v = null, ready = false;
   Bas.start();
   Bas.crosshair($("tabell"));
+  Bas.followHead($("tabell"));
   const chart = Bas.lineChart($("graf"), $("nyckel"), { nameOf: name, others: "Övriga banker" });
   const byNow = (a, b) => (at(a, last) ?? 99) - (at(b, last) ?? 99) || name(a).localeCompare(name(b), "sv");
 
@@ -21,7 +22,7 @@
     draw(); pickers();
     const top = t.avg && Math.max(...t.avg), ends = Bas.periodEnds(hist, data.order, months, term), box = (h, big, p, c = "") => `<div class="box stat m6 ${c}" style="--w:3"><h3>${h}</h3><div>${big}<p>${p}</p></div></div>`;
     $("rutor").innerHTML = (t.avg ? box("Snitt nu", `<div class="num">${num(t.avg[n - 1])}<small>%</small></div>`, `${t.full.length} av ${t.shown.length} banker, de med uppgift varje månad`) + box("Högsta snitt", `<div class="num">${num(top)}<small>%</small></div>`, ml(months[t.avg.indexOf(top)])) : "") +
-      (ends ? ends.map((b, i) => box(i ? "Högst under perioden" : "Lägst under perioden", `<div class="name">${icon(b.id)}<span>${esc(name(b.id))}</span></div>`, `${num(b.mean)} % i snitt, ${num(Math.abs(b.diff))} ${i ? "över" : "under"} snittet`, i ? "pink" : "green")).join("") : "");
+      (ends ? ends.map((b, i) => box(i ? "Högst under perioden" : "Lägst under perioden", `<div class="name">${icon(b.id)}<span>${esc(name(b.id)).replace("Länsförsäkringar", "Läns&shy;försäkringar")}</span></div>`, `${num(b.mean)} % i snitt, ${num(Math.abs(b.diff))} ${i ? "över" : "under"} snittet`, i ? "pink" : "green")).join("") : "");
     thenNow(months); table(months);
     if (ready) Bas.announce(`${label[term]}, ${ml(months[0])} till ${ml(last)}.${t.avg ? ` Snittet gick från ${num(t.avg[0])} till ${num(t.avg[n - 1])} procent.` : ""}`);
     ready = true;

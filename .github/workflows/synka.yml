@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       snitt:
-        description: Läs snitträntor även efter den 10:e
+        description: Läs även alla snitträntor, oavsett datum
         type: boolean
         default: false
 
@@ -29,13 +29,13 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Läs räntorna
         id: synk
         if: github.event_name != 'push'
         continue-on-error: true
-        run: node scripts/synka.js ${{ inputs.snitt && '--snitt' || '' }}
+        run: node scripts/synka.js ${{ inputs.snitt && '--alla' || '' }}
 
       - name: Spara om något har ändrats
         id: spara
@@ -56,13 +56,13 @@ jobs:
           cp -r *.html ikon.svg css js _site/
           cp data/rates.js data/icons.js _site/data/
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'
 
       - name: Publicera
         id: pages
         if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Meddela om synken misslyckades
         if: steps.synk.outcome == 'failure'

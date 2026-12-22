@@ -47,10 +47,11 @@ const OWN_AVG = ["swedbank", "danske", "lansforsakringar", "landshypotek"]; // s
 
 async function main() {
   const banks = read("banks.json").filter((b) => b.group !== "sparbank"), data = read("data/rates.json"), now = process.env.SYNKTID || new Date().toISOString();
-  const withAvg = process.env.SNITT !== "0", sync = { syncedAt: now, ...(withAvg ? {} : { onlyList: true }), banks: {} }, from = { own: [], other: [] }, notes = [];
+  // Snitträntor läses för alla den 1–10, och därefter bara för banker som saknar förra månadens.
+  const wantAvg = (b) => process.env.SNITT !== "0" || !(data.banks[b.id]?.avg?.month >= process.env.MANAD), sync = { syncedAt: now, banks: {} }, from = { own: [], other: [] }, notes = [];
   const cmp = await fetchComparison(banks).catch((e) => { notes.push(`Jämförelsen kunde inte läsas (${e.message})`); return null; });
   await Promise.all(banks.map(async (b) => {
-    const e = (sync.banks[b.id] = {}), saved = data.banks[b.id]?.list, other = cmp?.list?.[b.id] || {};
+    const withAvg = wantAvg(b), e = (sync.banks[b.id] = withAvg ? {} : { onlyList: true }), saved = data.banks[b.id]?.list, other = cmp?.list?.[b.id] || {};
     if (OWN[b.id]) {
       try {
         const html = await get(b.listUrl), r = OWN[b.id](html);

@@ -85,7 +85,7 @@ async function main() {
   const sync = only ? { syncedAt: new Date().toISOString(), partial: true, banks: {} } : read(file);
   const notes = [], failed = [], months = {};
   // Snitträntor kommer en gång i månaden. Har banken redan förra månadens läses den inte igen.
-  const saved = read(path.join(ROOT, "data", "rates.json")).banks, d = new Date(), last = new Date(Date.UTC(d.getFullYear(), d.getMonth() - 1, 1)).toISOString().slice(0, 7);
+  const saved = read(path.join(ROOT, "data", "rates.json")).banks, d = new Date(), last = process.env.MANAD || new Date(Date.UTC(d.getFullYear(), d.getMonth() - 1, 1)).toISOString().slice(0, 7);
   const done = (b) => !only && process.argv[2] !== "--alla" && saved[b.id]?.avg?.month >= last;
   const queue = banks.filter((b) => !done(b)), skipped = banks.length - queue.length;
   banks.filter(done).forEach((b) => { sync.banks[b.id] = { skipped: true }; });

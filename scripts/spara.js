@@ -126,7 +126,7 @@ for (const bank of banks) {
   if (bank.noList) delete b.list; // t.ex. sparbankerna: bara snitträntor visas
   if (partial && !(input.banks || {})[bank.id]) continue;
   const inp = (input.banks || {})[bank.id] || {};
-  if (inp.skipped || (input.onlyList && bank.noList)) continue; // redan aktuell, eller lästes inte den här gången
+  if (inp.skipped || (inp.onlyList && bank.noList)) continue; // redan aktuell, eller lästes inte den här gången
 
   if (inp.error) {
     b.lastError = { message: inp.error, at: syncedAt };
@@ -134,7 +134,7 @@ for (const bank of banks) {
   }
   let gotSomething = false;
 
-  for (const type of bank.noList ? ["avg"] : input.onlyList ? ["list"] : ["list", "avg"]) {
+  for (const type of bank.noList ? ["avg"] : inp.onlyList ? ["list"] : ["list", "avg"]) {
     const name = `${bank.name} ${type === "list" ? "listränta" : "snittränta"}`;
     const old = b[type];
     const rejected = new Set();

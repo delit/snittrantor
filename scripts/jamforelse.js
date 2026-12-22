@@ -77,6 +77,7 @@ async function main() {
       continue;
     }
     const b = sync.banks[id];
+    if (b?.onlyList) continue; // har redan förra månadens snitträntor
     if (!b) { if (sync.partial) continue; missing.push(`${bank.name} (saknas i synkfilen)`); continue; }
     if (!b.avg || !Object.keys(b.avg).length) {
       // Känner vi redan till månaden behålls de sparade värdena, och jämförelsen fyller bara luckor.

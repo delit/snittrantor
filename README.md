@@ -20,5 +20,5 @@ Bankernas adresser står i `banks.json`.
 ## Automatiskt på GitHub
 
 `.github/workflows/synka.yml` kör synken vardagar kl. 10.00 svensk tid och publicerar sidan med GitHub Pages.
-Snitträntor läses bara den 1–10 varje månad. Är alla värden desamma sparas och publiceras inget.
+Snitträntor läses den 1–10 varje månad, och därefter bara för banker som saknar förra månadens. Är alla värden desamma sparas och publiceras inget.
 Synken kan också startas för hand under Actions, "Synka räntor", "Run workflow".

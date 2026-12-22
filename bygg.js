@@ -104,8 +104,8 @@ page("om.html", "Om snittrantor.se", "Vad sidan visar, skillnaden mellan snittr�
   <section class="box m12" style="--w:5"><h2>Så aktuella är räntorna</h2><dl class="facts"><div><dt>Senast ändrade</dt><dd id="datum"></dd></div><div><dt>Snitträntor för</dt><dd id="manad"></dd></div><div><dt>Historik från</dt><dd>2023</dd></div></dl></section>
 
   <section class="box"><h2>Frågor och svar</h2><div class="faq">
-    <details><summary>Var kommer räntorna ifrån?</summary><p>Från offentliga uppgifter. Listräntorna och sparbankernas snitträntor läses på bankernas egna sidor. Stora hopp kontrolleras.</p></details>
-    <details><summary>Hur ofta uppdateras de?</summary><p>När bankerna har publicerat nya snitträntor, normalt en gång i månaden.</p></details>
+    <details><summary>Var kommer räntorna ifrån?</summary><p>Från bankernas egna sidor och från Konsumenternas Bank- och finansbyrå, <a href="https://konsumenternasbankochfinansbyra.se" target="_blank" rel="noopener">konsumenternasbankochfinansbyra.se<span class="sr"> (öppnas i ny flik)</span></a>. Orimligt stora hopp sparas inte.</p></details>
+    <details><summary>Hur ofta uppdateras de?</summary><p>Listräntorna kontrolleras varje vardag. Nya snitträntor kommer en gång i månaden, när bankerna har publicerat dem.</p></details>
     <details><summary>Varför får jag en annan ränta?</summary><p>Räntan beror bland annat på lånets storlek, belåningsgraden och vad du förhandlar fram. Snitträntan är ett bra riktmärke i det samtalet.</p></details>
     <details><summary>Varför står det ett streck hos en bank?</summary><p>Då finns ingen uppgift. Banken kanske inte erbjuder bindningstiden, eller redovisar inget snitt för den.</p></details>
   </div></section>

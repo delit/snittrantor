@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Om snittrantor.se</title>
+<meta name="description" content="Vad sidan visar, skillnaden mellan snittränta och listränta och var räntorna kommer ifrån.">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@500..800&display=swap">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/bas.js"></script>
+</head>
+<body>
+<main id="main" tabindex="-1">
+<div class="grid om">
+  <section class="box blue answer about m12" style="--w:7"><svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#85ced1" stroke-width="22"><circle cx="58" cy="62" r="34"/><circle cx="146" cy="140" r="34"/><path d="M158 34L46 168" stroke-linecap="round"/></g></svg><h1>Om sidan</h1><div><p class="claim">Se vad kunderna faktiskt betalar</p><p class="intro">Bankens listränta är bara utgångsläget. Här jämför du den med snitträntan, hos <span id="n1"></span> banker och <span id="n2"></span> sparbanker.</p></div></section>
+  <section class="box m12" style="--w:5"><h2>Listränta eller snittränta?</h2><div id="jamfor"></div><p class="cmp-sum" id="skillnad"></p><p class="note" id="underlag"></p></section>
+
+  <a class="box go green m-full" style="--w:4" href="lagsta-rantan.html"><h2>Hitta den lägsta räntan</h2><p>De tio lägsta snitträntorna för varje bindningstid.</p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
+  <a class="box go orange m-full" style="--w:4" href="kalkyl.html"><h2>Räkna på ditt bolån</h2><p>Se vad ditt lån kostar hos varje bank.</p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
+  <a class="box go night m-full" style="--w:4" href="utveckling.html"><h2>Följ utvecklingen</h2><p>Snitträntorna månad för månad sedan 2023.</p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
+
+  <section class="box m12" style="--w:7"><h2>Bankerna på sidan</h2><ul class="chips" id="banker"></ul><p class="prose">Sparbankerna finns på <a href="sparbanker.html">en egen sida</a>, med snitträntor.</p></section>
+  <section class="box m12" style="--w:5"><h2>Så aktuella är räntorna</h2><dl class="facts"><div><dt>Senast ändrade</dt><dd id="datum"></dd></div><div><dt>Snitträntor för</dt><dd id="manad"></dd></div><div><dt>Historik från</dt><dd>2023</dd></div></dl></section>
+
+  <section class="box"><h2>Frågor och svar</h2><div class="faq">
+    <details><summary>Var kommer räntorna ifrån?</summary><p>Från offentliga uppgifter. Listräntorna och sparbankernas snitträntor läses på bankernas egna sidor. Stora hopp kontrolleras.</p></details>
+    <details><summary>Hur ofta uppdateras de?</summary><p>När bankerna har publicerat nya snitträntor, normalt en gång i månaden.</p></details>
+    <details><summary>Varför får jag en annan ränta?</summary><p>Räntan beror bland annat på lånets storlek, belåningsgraden och vad du förhandlar fram. Snitträntan är ett bra riktmärke i det samtalet.</p></details>
+    <details><summary>Varför står det ett streck hos en bank?</summary><p>Då finns ingen uppgift. Banken kanske inte erbjuder bindningstiden, eller redovisar inget snitt för den.</p></details>
+  </div></section>
+</div>
+</main>
+<script src="data/rates.js"></script>
+<script src="data/icons.js"></script>
+<script src="js/workbook.js"></script>
+<script src="js/om.js"></script>
+</body>
+</html>

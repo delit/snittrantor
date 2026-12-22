@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Snitträntor för bolån</title>
+<meta name="description" content="Jämför snitträntor och listräntor för bolån hos 12 svenska banker.">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@500..800&display=swap">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/bas.js"></script>
+</head>
+<body>
+<main id="main" tabindex="-1">
+<p class="stale" id="stale" role="status" hidden></p>
+<div class="dock"><div id="typer"></div><div id="tider"></div></div>
+<div class="grid">
+  <section class="box blue answer m12" style="--w:5"><svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#85ced1" stroke-width="22"><circle cx="58" cy="62" r="34"/><circle cx="146" cy="140" r="34"/><path d="M158 34L46 168" stroke-linecap="round"/></g></svg><h1 id="rubrik"></h1><div class="num big" id="stor"></div><div class="who" id="vem"></div></section>
+  <section class="box m12" style="--w:7"><div class="head"><div><h2 id="listrubrik"></h2><p id="galler"></p></div></div><ol class="rank" id="rader"></ol><p class="note" style="margin-top:12px">Längden visar skillnaden mellan bankerna, inte från noll.</p></section>
+  <section class="box orange" aria-labelledby="kostrubrik"><div class="money"><div><h2 id="kostrubrik">Vad kostar räntan?</h2><div class="loan"><label for="lan">Ditt lån</label><output class="num" id="lanvisa" for="lan"></output></div><input id="lan" type="range" min="500000" max="8000000" step="100000"><a class="more" href="kalkyl.html">Räkna med avdrag och amortering</a></div><div class="trio" id="svar"></div></div></section>
+  <section class="box night m12" style="--w:7"><h2 id="utvrubrik"></h2><div class="lead" id="andring"></div><div class="chart" id="graf"></div><div class="keys" id="nyckel"></div></section>
+  <section class="box m12" style="--w:5"><h2>Så långt under listpriset</h2><p class="note">Listräntan minus snitträntan, i procentenheter. Visar ungefär hur mycket rabatt kunderna har fått.</p><ol class="diff" id="skillnad"></ol></section>
+  <section class="box"><div class="head"><div><h2 id="tabrubrik"></h2><p id="tabnot"></p></div><div class="tools"><button class="btn" id="pilar" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m0 0L3 8m4-4l4 4M17 4v16m0 0l-4-4m4 4l4-4"/></svg>Förändring</button><div id="export"></div></div></div><div class="tab rand" id="tabell"></div><div class="legend"><span><i class="sw" style="--c:var(--lo)"></i>Lägst</span><span><i class="sw" style="--c:var(--hi)"></i>Högst</span><span id="andrat"></span></div></section>
+</div>
+</main>
+<script src="data/rates.js"></script>
+<script src="data/icons.js"></script>
+<script src="js/workbook.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/rantor.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+name: Synka räntor
+
+on:
+  schedule:
+    - cron: "0 10 * * 1-5"
+      timezone: "Europe/Stockholm"
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      snitt:
+        description: Läs snitträntor även efter den 10:e
+        type: boolean
+        default: false
+
+concurrency:
+  group: synka
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  synka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Läs räntorna
+        id: synk
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node scripts/synka.js ${{ inputs.snitt && '--snitt' || '' }}
+
+      - name: Spara om något har ändrats
+        id: spara
+        if: github.event_name != 'push'
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Inga ändringar."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Nya räntor $(TZ=Europe/Stockholm date +%F)"
+          git push
+          echo "andrat=ja" >> "$GITHUB_OUTPUT"
+
+      - name: Samla sidans filer
+        if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'
+        run: |
+          mkdir -p _site/data
+          cp -r *.html ikon.svg css js _site/
+          cp data/rates.js data/icons.js _site/data/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'
+
+      - name: Publicera
+        id: pages
+        if: github.event_name != 'schedule' || steps.spara.outputs.andrat == 'ja'
+        uses: actions/deploy-pages@v4
+
+      - name: Meddela om synken misslyckades
+        if: steps.synk.outcome == 'failure'
+        run: echo "::error::Någon källa kunde inte läsas. Se steget Läs räntorna." && exit 1

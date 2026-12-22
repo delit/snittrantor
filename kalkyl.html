@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Räkna på ditt bolån</title>
+<meta name="description" content="Räkna ut vad ditt bolån kostar i månaden hos olika banker, med ränteavdrag och amortering.">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@500..800&display=swap">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/bas.js"></script>
+</head>
+<body>
+<main id="main" tabindex="-1" data-note="Beräkningen är ett räkneexempel, inte ett erbjudande. Din ränta kan bli högre eller lägre. Ränteavdraget räknas med 30 % upp till 100 000 kr i ränta per person och år och 21 % på resten. Räntorna är hämtade från offentliga uppgifter och kan vara felaktiga eller inaktuella. Sidan är fristående från bankerna och är inte finansiell rådgivning.">
+<div class="title"><h1>Räkna på ditt bolån</h1><p id="galler"></p></div>
+<p class="stale" id="stale" role="status" hidden></p>
+<div class="dock"><div id="typer"></div><div id="tider"></div></div>
+<div class="grid">
+  <section class="box orange m12" style="--w:7" aria-label="Ditt lån"><div class="field" style="margin-top:0"><label for="lan">Ditt bolån</label><div class="inp xl"><input id="lan" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><span>kr</span></div></div><input id="reglage" type="range" min="100000" max="10000000" step="50000" aria-label="Bolån, reglage">
+    <div class="fields"><div class="field"><span>Amortering per år</span><div id="amort"></div></div><div class="field"><span>Ränteavdrag</span><div id="avdrag"></div></div></div>
+    <div class="field"><label for="egen">Din ränta i dag (valfritt)</label><div class="inp"><input id="egen" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="t.ex. 3,25"><span>%</span></div></div></section>
+  <section class="box blue total m12" style="--w:5"><h2>Att betala per månad</h2><div class="sel" id="sumbank" style="margin-top:14px"></div><div class="num big" id="summa"></div><p id="sumnot"></p><div class="split" id="delar" aria-hidden="true"><i></i><i></i></div><dl class="lines" id="poster"></dl></section>
+  <div class="grid" id="rutor" style="grid-column:1/-1"></div>
+  <section class="box cost"><div class="head"><div><h2 id="kostrubrik"></h2><p id="kostnot"></p></div></div><ol class="rank" id="rader"></ol><p class="note" id="saknas" style="margin-top:12px"></p></section>
+  <section class="box"><h2>Jämför två banker</h2><div class="duel"><div><div class="sel" id="va"></div><div class="num"></div><p></p></div><div><div class="sel" id="vb"></div><div class="num"></div><p></p></div></div><p class="verdict" id="dom"></p><div class="legend" id="domnyckel" style="margin-top:22px"></div><ol class="db" id="domrader"></ol></section>
+  <section class="box"><div class="head"><div><h2>Alla bindningstider</h2><p id="tabnot"></p></div></div><div class="tab rand" id="tabell" tabindex="0" role="region" aria-label="Räntekostnad per bindningstid, går att rulla i sidled på mobil"></div><div class="legend"><span><i class="sw" style="--c:var(--lo)"></i>Lägst</span><span><i class="sw" style="--c:var(--hi)"></i>Högst</span></div></section>
+</div>
+</main>
+<script src="data/rates.js"></script>
+<script src="data/icons.js"></script>
+<script src="js/workbook.js"></script>
+<script src="js/kalkyl.js"></script>
+</body>
+</html>

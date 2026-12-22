@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lägsta bolåneräntan</title>
+<meta name="description" content="De tio lägsta snitträntorna för bolån bland banker och sparbanker.">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@500..800&display=swap">
+<link rel="stylesheet" href="css/stil.css">
+<script src="js/bas.js"></script>
+</head>
+<body>
+<main id="main" tabindex="-1" data-note="Snitträntan är vad bankens kunder i genomsnitt har fått under månaden. Din ränta kan bli högre eller lägre. Räntorna är hämtade från offentliga uppgifter och kan vara felaktiga eller inaktuella. Sidan är fristående från bankerna och är inte finansiell rådgivning.">
+<div class="title"><h1>Lägsta bolåneräntan</h1><p id="galler"></p></div>
+<p class="stale" id="stale" role="status" hidden></p>
+<div class="dock"><div id="tider"></div></div>
+<section class="box blue answer winner" id="etta"></section>
+<ol class="grid" id="resten" style="margin-top:var(--gap)"></ol>
+<p class="note" id="not" style="margin:16px 4px 0;color:inherit"></p>
+</main>
+<script src="data/rates.js"></script>
+<script src="data/icons.js"></script>
+<script src="js/workbook.js"></script>
+<script src="js/lagsta.js"></script>
+</body>
+</html>

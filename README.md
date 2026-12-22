@@ -40,6 +40,68 @@ De kan vara felaktiga eller inaktuella, så kontrollera alltid med banken. Sidan
 
 ---
 
+## Grafisk profil
+
+Stora färgade lådor, stora siffror och lite text. Varje färg har en uppgift, så att det går att se vad en låda handlar om innan man läser den.
+
+### Färger
+
+![Färgerna med namn, uppgift och färgkod, för ljust och mörkt läge](bilder/profil-farger.png)
+
+| Färg | Används till | Ljust läge | Mörkt läge | Text ovanpå |
+|---|---|---|---|---|
+| Turkos | Bakgrund | `#85CED1` | `#062A33` | Natt, vit i mörkt läge |
+| Vit | Uppgifter: listor och tabeller | `#FFFFFF` | `#0F3F4A` | Natt, vit i mörkt läge |
+| Dimma | Staplar och knappar | `#E3F0F1` | `#1B5562` | Natt, vit i mörkt läge |
+| Blå | Svaret: den lägsta räntan | `#2A35E8` | Samma | Vit |
+| Natt | Utveckling över tid, och all mörk text | `#0A1440` | `#0D1959` | Vit |
+| Orange | Pengar: vad lånet kostar | `#FF8A4C` | Samma | Natt |
+| Grön | Lägst | `#7ED68D` | Samma | Natt |
+| Rosa | Högst | `#FFA6D0` | Samma | Natt |
+
+### Typsnitt
+
+![Unbounded för rubriker och stora tal, Figtree för text, knappar och tabeller](bilder/profil-typ.png)
+
+| Typsnitt | Används till | Vikt | Storlek |
+|---|---|---|---|
+| [Unbounded](https://fonts.google.com/specimen/Unbounded) | Logga, rubriker och stora tal | 700 | Rubriker 16–42 px, största talet upp till 170 px |
+| [Figtree](https://fonts.google.com/specimen/Figtree) | Text, knappar och tabeller | 500, 700 och 800 | 13–17 px, namn upp till 25 px |
+
+Båda är gratis och hämtas från Google Fonts. Unbounded sätts tätt: −3,5 % mellan bokstäverna i rubriker och −5,5 % i stora tal. Siffror i tabeller är lika breda, så att de står rakt under varandra.
+
+### Logga
+
+![Loggan på ljus och mörk bakgrund, med frizon och minsta storlek](bilder/profil-logga.png)
+
+Lämna luft runt loggan, minst halva symbolens höjd åt alla håll. Där det är trångt räcker symbolen.
+
+| Fil | Används till |
+|---|---|
+| [`ikon.svg`](ikon.svg) | Symbolen, i alla storlekar |
+| [`logga-ljus.png`](bilder/logga-ljus.png) | Hela loggan på ljus bakgrund |
+| [`logga-mork.png`](bilder/logga-mork.png) | Hela loggan på mörk bakgrund |
+
+### Former
+
+![Blå låda med lägsta räntan, färgade lådor, valknappar och staplar](bilder/profil-former.png)
+
+- **Lådor** har 38 px rundning, 28 px luft inuti och 14 px mellanrum. På mobil är måtten 30, 20 och 10 px.
+- **Svaret** har ett större nedre högra hörn, 190 px på dator, samma form som symbolen. Det stora procenttecknet finns bara i blå lådor.
+- **Knappar och staplar** är helt runda i ändarna. Det valda är alltid mörkt.
+- **Bankernas ikoner** ligger på en vit rund platta, så att de syns på alla färger.
+
+### Gör så här
+
+![Tre exempel på rätt och fel: textfärg, färgernas betydelse och loggan](bilder/profil-guide.png)
+
+1. Välj färg efter vad lådan handlar om, inte efter vad som ser bra ut bredvid.
+2. Använd högst en blå låda per sida. Den ska ge svaret direkt.
+3. Skriv vit text bara på blått och natt, eller i mörkt läge. Kontrasten ska vara minst 4,5:1.
+4. Visa aldrig något bara med färg. Skriv alltid ut siffran eller namnet också.
+
+Färger och mått ligger som variabler överst i [`css/stil.css`](css/stil.css). Ändra dem där, så följer hela sidan med.
+
 ## Teknik
 
 Statiska sidor i HTML, CSS och JavaScript, utan ramverk och utan paket att installera. Synken är skriven i Node.js och körs av GitHub Actions. Sidan ligger på GitHub Pages.

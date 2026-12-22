@@ -11,7 +11,6 @@ Snitträntor och listräntor från svenska banker, samlade på ett ställe.
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="bilder/rantor-morkt.png"><img src="bilder/rantor-ljust.png" alt="Startsidan med den lägsta snitträntan och alla banker i ordning"></picture>
 
 ## Om sidan
 
